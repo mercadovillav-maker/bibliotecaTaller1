@@ -1,0 +1,42 @@
+import { Routes } from '@angular/router';
+import { Personal } from './features/personal/personal';
+import { Roles } from './features/roles/roles';
+import { Areas } from './features/areas/areas';
+import { Editoriales } from './features/editoriales/editoriales';
+import { Tipos } from './features/tipos/tipos';
+import { Autores } from './features/autores/autores';
+import { Textos } from './features/textos/textos';
+import { Menus } from './features/menus/menus';
+import { Procesos } from './features/procesos/procesos';
+import { MenuProcesos } from './features/menu-procesos/menu-procesos';
+import { RolMenus } from './features/rol-menus/rol-menus';
+import { UsuarioRoles } from './features/usuario-roles/usuario-roles';
+import { Inicio } from './features/inicio/inicio';
+import { Pendiente } from './features/pendiente/pendiente';
+import { Ejemplares } from './features/ejemplares/ejemplares';
+import { Prestamos } from './features/prestamos/prestamos';
+import { Devoluciones } from './features/devoluciones/devoluciones';
+import { AnulacionDevoluciones } from './features/devoluciones/anulacion-devoluciones';
+import { BusquedaEjemplares } from './features/busqueda-ejemplares/busqueda-ejemplares';
+
+export const routes: Routes = [
+  { path: '', pathMatch: 'full', component: Inicio },
+  { path: 'personal', component: Personal },
+  { path: 'roles', component: Roles },
+  { path: 'areas', component: Areas },
+  { path: 'editoriales', component: Editoriales },
+  { path: 'tipos', component: Tipos },
+  { path: 'autores', component: Autores },
+  { path: 'textos', component: Textos },
+  { path: 'menus', component: Menus },
+  { path: 'procesos', component: Procesos },
+  { path: 'menu-procesos', component: MenuProcesos },
+  { path: 'rol-menus', component: RolMenus },
+  { path: 'usuario-roles', component: UsuarioRoles },
+  { path: 'ejemplares', component: Ejemplares },
+  { path: 'prestamos', component: Prestamos },
+  { path: 'devoluciones', component: Devoluciones },
+  { path: 'anulacion-devoluciones', component: AnulacionDevoluciones },
+  { path: 'busqueda-ejemplares', component: BusquedaEjemplares },
+  { path: '**', component: Pendiente },  
+];

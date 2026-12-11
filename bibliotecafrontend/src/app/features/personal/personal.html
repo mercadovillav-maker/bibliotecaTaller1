@@ -1,0 +1,115 @@
+<div class="gestion-container">
+
+  <h2 class="gestion-titulo">Gestión Usuarios</h2>
+
+  <div class="gestion-barra">
+    <div class="gestion-filtro">
+      <label>Filtro:</label>
+      <input type="text" [(ngModel)]="filtro" (keyup.enter)="buscarAlPresionarEnter()"
+        placeholder="Nombre, apellido paterno o materno...">
+    </div>
+
+    <div class="gestion-tipo-personal">
+      <label>Tipo Personal:</label>
+      <select [(ngModel)]="tipoperSeleccionado" (change)="cambiarTipoPersonal()">
+        <option value="">Todos</option>
+        <option value="A">Administrativo</option>
+        <option value="P">Público</option>
+      </select>
+    </div>
+
+    <div class="gestion-radios">
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === 1" (change)="cambiarEstado(1)">
+        Activos
+      </label>
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === 0" (change)="cambiarEstado(0)">
+        Bajas
+      </label>
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === null" (change)="cambiarEstado(null)">
+        Todos
+      </label>
+    </div>
+
+    <button class="btn-nuevo-personal" (click)="abrirNuevo()">+ Nuevo Personal</button>
+  </div>
+
+  <table class="gestion-tabla">
+    <thead>
+      <tr>
+        <th>Foto</th>
+        <th>Apellidos y Nombres</th>
+        <th>Estado</th>
+        <th>M</th>
+        <th>B</th>
+        <th>H</th>
+        <th>V</th>
+        <th>K</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let persona of pagina()?.contenido ?? []">
+        <td>
+          <img class="foto-persona" *ngIf="persona.foto" [src]="'http://localhost:8081/fotos/' + persona.foto" alt="">
+          <span class="foto-persona foto-defecto" *ngIf="!persona.foto">👤</span>
+        </td>
+        <td>{{ persona.ap }} {{ persona.am }}, {{ persona.nombre }}</td>
+        <td>{{ persona.estado === 1 ? '🟢 Activo' : '🔴 Baja' }}</td>
+
+        <td>
+          <button class="icono-accion" title="Modificar" (click)="abrirEditar(persona)">✏️</button>
+        </td>
+        <td>
+          <button class="icono-accion" title="Dar de baja" *ngIf="persona.estado === 1"
+            (click)="pedirBaja(persona)">🚫</button>
+        </td>
+        <td>
+          <button class="icono-accion" title="Habilitar" *ngIf="persona.estado === 0"
+            (click)="pedirHabilitar(persona)">🔄</button>
+        </td>
+        <td>
+          <button class="icono-accion" title="Ver datos" (click)="abrirVer(persona)">🖨️</button>
+        </td>
+        <td>
+          <button class="icono-accion icono-acceso" [class.acceso-concedido]="persona.tieneAcceso"
+            [class.acceso-pendiente]="!persona.tieneAcceso"
+            [title]="persona.tieneAcceso ? 'Modificar acceso' : 'Asignar acceso'" (click)="abrirAcceso(persona)">
+            {{ persona.tieneAcceso ? '✓' : '✕' }}
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="(pagina()?.contenido ?? []).length === 0">
+        <td colspan="8" class="sin-datos">No hay personas registradas.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gestion-paginador" *ngIf="(pagina()?.totalPaginas ?? 0) > 1">
+    <button (click)="irAPagina(paginaActual - 1)" [disabled]="paginaActual === 0">&lt;&lt;</button>
+    <button *ngFor="let numero of numerosDePagina" [class.pagina-activa]="numero === paginaActual"
+      (click)="irAPagina(numero)">
+      {{ numero + 1 }}
+    </button>
+    <button (click)="irAPagina(paginaActual + 1)"
+      [disabled]="paginaActual >= (pagina()?.totalPaginas ?? 1) - 1">&gt;&gt;</button>
+  </div>
+
+</div>
+
+<!-- Modal crear / modificar / ver -->
+<app-modal-persona *ngIf="mostrarModalPersona()" [persona]="personaSeleccionada" [soloLectura]="modoSoloLectura"
+  (guardado)="onPersonaGuardada()" (cancelar)="cerrarModalPersona()">
+</app-modal-persona>
+
+<!-- Modal de acceso -->
+<app-modal-acceso *ngIf="mostrarModalAcceso() && personaParaAcceso" [codper]="personaParaAcceso!.codper"
+  [nombrePersona]="personaParaAcceso!.nombre + ' ' + personaParaAcceso!.ap" [loginExistente]="personaParaAcceso!.login"
+  (guardado)="onAccesoGuardado()" (cancelar)="cerrarModalAcceso()">
+</app-modal-acceso>
+
+<!-- Confirmación de baja / habilitar -->
+<app-modal-confirmar *ngIf="accionPendiente()" [pregunta]="textoConfirmacionPendiente"
+  (aceptar)="confirmarAccionPendiente()" (cancelar)="cancelarAccionPendiente()">
+</app-modal-confirmar>

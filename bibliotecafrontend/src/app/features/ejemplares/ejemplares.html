@@ -1,0 +1,88 @@
+<div class="gestion-container">
+
+  <h2 class="gestion-titulo">Gestión Ejemplares</h2>
+
+  <div class="gestion-barra">
+    <div class="gestion-filtro">
+      <label>Código Texto:</label>
+      <input type="number" [(ngModel)]="filtroCodT" (keyup.enter)="buscar()" placeholder="Código del texto...">
+    </div>
+
+    <div class="gestion-radios">
+      <label>
+        <input type="radio" name="estado" [checked]="filtroEstado === 1" (change)="cambiarEstado(1)">
+        Activos
+      </label>
+      <label>
+        <input type="radio" name="estado" [checked]="filtroEstado === 0" (change)="cambiarEstado(0)">
+        Bajas
+      </label>
+      <label>
+        <input type="radio" name="estado" [checked]="filtroEstado === undefined" (change)="cambiarEstado(undefined)">
+        Todos
+      </label>
+    </div>
+
+    <button class="btn-nuevo-personal" (click)="abrirModalCrear()">+ Nuevo Ejemplar</button>
+  </div>
+
+  <table class="gestion-tabla">
+    <thead>
+      <tr>
+        <th>Nro. Inventario</th>
+        <th>Código Texto</th>
+        <th>Título</th>
+        <th>Disponible</th>
+        <th>Estado</th>
+        <th>Responsable</th>
+        <th>B</th>
+        <th>H</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let e of ejemplares">
+        <td>{{ e.codinv }}</td>
+        <td>{{ e.codt }}</td>
+        <td>{{ e.tituloTexto }}</td>
+        <td>{{ e.disponible === 1 ? '🟢 Libre' : '🔴 Ocupado' }}</td>
+        <td>{{ e.estado === 1 ? '🟢 Activo' : '🔴 Baja' }}</td>
+        <td>{{ e.perResp || '-' }}</td>
+        <td>
+          <button class="icono-accion" title="Dar de baja" *ngIf="e.estado === 1" (click)="confirmarBaja(e)">🚫</button>
+        </td>
+        <td>
+          <button class="icono-accion" title="Habilitar" *ngIf="e.estado === 0" (click)="habilitar(e.codinv)">🔄</button>
+        </td>
+      </tr>
+      <tr *ngIf="ejemplares.length === 0">
+        <td colspan="8" class="sin-datos">No hay ejemplares registrados.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gestion-paginador" *ngIf="totalPaginas > 1">
+    <button (click)="cambiarPagina(paginaActual - 1)" [disabled]="paginaActual === 0">&lt;&lt;</button>
+    <button *ngFor="let numero of numerosDePagina"
+      [class.pagina-activa]="numero === paginaActual"
+      (click)="cambiarPagina(numero)">
+      {{ numero + 1 }}
+    </button>
+    <button (click)="cambiarPagina(paginaActual + 1)" [disabled]="paginaActual >= totalPaginas - 1">&gt;&gt;</button>
+  </div>
+
+</div>
+
+<app-modal-ejemplar
+  *ngIf="mostrarCrear"
+  (guardado)="mostrarCrear = false; cargar()"
+  (cerrado)="mostrarCrear = false">
+</app-modal-ejemplar>
+
+<app-modal-confirmar
+  *ngIf="mostrarConfirmar"
+  [pregunta]="preguntaConfirmar"
+  (aceptar)="ejecutarBaja()"
+  (cancelar)="mostrarConfirmar = false">
+</app-modal-confirmar>
+
+<app-modal-mensaje *ngIf="mensajeService.estado().visible"></app-modal-mensaje>

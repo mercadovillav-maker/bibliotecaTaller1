@@ -1,0 +1,189 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 30, 66, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-persona-card {
+  background: white;
+  border-radius: 12px;
+  width: 480px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(91, 33, 182, 0.25);
+  border: 1px solid #e4d7f7;
+}
+
+.modal-persona-titulo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid #f3ecfc;
+}
+
+.modal-persona-titulo h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #4c1d95;
+  margin: 0;
+}
+
+.btn-cerrar {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: #8b7aa8;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.btn-cerrar:hover {
+  color: #4c1d95;
+  background: #f5effc;
+}
+
+.modal-persona-cuerpo {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #5b21b6;
+}
+
+.campo input,
+.campo select {
+  padding: 8px 12px;
+  border: 1px solid #d8c6f2;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #2b1e42;
+  background: #fdfaff;
+  outline: none;
+}
+
+.campo input:focus,
+.campo select:focus {
+  border-color: #9b6bff;
+  box-shadow: 0 0 0 3px rgba(155, 107, 255, 0.16);
+}
+
+.fila-doble {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.ejemplares-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ejemplar-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.ejemplar-item input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #d8c6f2;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: #2b1e42;
+  background: #fdfaff;
+}
+
+.ejemplar-item input:focus {
+  outline: none;
+  border-color: #9b6bff;
+}
+
+.btn-quitar {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-quitar:hover {
+  background: #fecaca;
+}
+
+.btn-agregar {
+  background: #f7f2fc;
+  color: #5b21b6;
+  border: 1px dashed #c4b5fd;
+  border-radius: 6px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  width: 100%;
+  transition: background-color 0.2s ease;
+}
+
+.btn-agregar:hover {
+  background: #efe6fa;
+}
+
+.modal-persona-botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px 20px;
+  border-top: 1px solid #f3ecfc;
+}
+
+.btn-cancelar {
+  padding: 8px 16px;
+  border: 1px solid #d8c6f2;
+  border-radius: 6px;
+  background: #f7f2fc;
+  color: #4c1d95;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.btn-cancelar:hover {
+  background: #efe6fa;
+}
+
+.btn-guardar {
+  padding: 8px 16px;
+  background: #8b5cf6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.btn-guardar:hover {
+  background: #7c3aed;
+}

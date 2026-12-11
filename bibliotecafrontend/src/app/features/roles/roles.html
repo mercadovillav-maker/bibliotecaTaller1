@@ -1,0 +1,77 @@
+<div class="gestion-container">
+
+  <h2 class="gestion-titulo">Gestión Roles</h2>
+
+  <div class="gestion-barra">
+    <div class="gestion-filtro">
+      <label>Filtro:</label>
+      <input type="text" [(ngModel)]="filtro" (keyup.enter)="buscarAlPresionarEnter()" placeholder="Nombre del rol...">
+    </div>
+
+    <div class="gestion-radios">
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === 1" (change)="cambiarEstado(1)">
+        Activos
+      </label>
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === 0" (change)="cambiarEstado(0)">
+        Bajas
+      </label>
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === null" (change)="cambiarEstado(null)">
+        Todos
+      </label>
+    </div>
+
+    <button class="btn-nuevo-personal" (click)="abrirNuevo()">+ Nuevo Rol</button>
+  </div>
+
+  <table class="gestion-tabla">
+    <thead>
+      <tr>
+        <th>Nombre del Rol</th>
+        <th>Estado</th>
+        <th>M</th>
+        <th>B</th>
+        <th>H</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let rol of pagina()?.contenido ?? []">
+        <td>{{ rol.nombre }}</td>
+        <td>{{ rol.estado === 1 ? '🟢 Activo' : '🔴 Baja' }}</td>
+        <td>
+          <button class="icono-accion" title="Modificar" (click)="abrirEditar(rol)">✏️</button>
+        </td>
+        <td>
+          <button class="icono-accion" title="Dar de baja" *ngIf="rol.estado === 1" (click)="pedirBaja(rol)">🚫</button>
+        </td>
+        <td>
+          <button class="icono-accion" title="Habilitar" *ngIf="rol.estado === 0" (click)="pedirHabilitar(rol)">🔄</button>
+        </td>
+      </tr>
+      <tr *ngIf="(pagina()?.contenido ?? []).length === 0">
+        <td colspan="5" class="sin-datos">No hay roles registrados.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gestion-paginador" *ngIf="(pagina()?.totalPaginas ?? 0) > 1">
+    <button (click)="irAPagina(paginaActual - 1)" [disabled]="paginaActual === 0">&lt;&lt;</button>
+    <button *ngFor="let numero of numerosDePagina" [class.pagina-activa]="numero === paginaActual"
+      (click)="irAPagina(numero)">
+      {{ numero + 1 }}
+    </button>
+    <button (click)="irAPagina(paginaActual + 1)"
+      [disabled]="paginaActual >= (pagina()?.totalPaginas ?? 1) - 1">&gt;&gt;</button>
+  </div>
+
+</div>
+
+<app-modal-rol *ngIf="mostrarModalRol()" [rol]="rolSeleccionado"
+  (guardado)="onRolGuardado()" (cancelar)="cerrarModalRol()">
+</app-modal-rol>
+
+<app-modal-confirmar *ngIf="accionPendiente()" [pregunta]="textoConfirmacionPendiente"
+  (aceptar)="confirmarAccionPendiente()" (cancelar)="cancelarAccionPendiente()">
+</app-modal-confirmar>

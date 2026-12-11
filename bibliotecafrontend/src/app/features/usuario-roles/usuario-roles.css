@@ -1,0 +1,96 @@
+:root {
+  --bts-bg-suave: #f7f2fc;
+  --bts-superficie: #efe6fa;
+  --bts-borde: #d8c6f2;
+  --bts-lila: #9b6bff;
+  --bts-lila-hover: #7c4dff;
+  --bts-morado-oscuro: #5b21b6;
+  --bts-texto: #2b1e42;
+  --bts-texto-secundario: #67548a;
+}
+
+/* Hero y bienvenida */
+.hero-etiqueta {
+  background-color: var(--bts-superficie);
+  color: var(--bts-morado-oscuro);
+  border: 1px solid var(--bts-borde);
+}
+
+.btn-hero,
+.btn-guardar-persona {
+  background-color: var(--bts-lila);
+  color: #ffffff;
+  border: none;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-hero:hover,
+.btn-guardar-persona:hover:not(:disabled) {
+  background-color: var(--bts-lila-hover);
+}
+
+.btn-guardar-persona:disabled {
+  background-color: #cbb8f0;
+  cursor: not-allowed;
+}
+
+/* Tarjetas del panel principal */
+.portada {
+  background-color: var(--bts-bg-suave);
+}
+
+.tarjeta {
+  background-color: #ffffff;
+  border: 1px solid var(--bts-borde);
+  box-shadow: 0 6px 18px rgba(123, 77, 255, 0.08);
+}
+
+.tarjeta h3 {
+  color: var(--bts-morado-oscuro);
+}
+
+.tarjeta a {
+  color: var(--bts-texto);
+}
+
+.tarjeta a:hover {
+  color: var(--bts-lila-hover);
+}
+
+/* Gestión y asignación de roles */
+.gestion-container {
+  color: var(--bts-texto);
+}
+
+.gestion-titulo {
+  color: var(--bts-morado-oscuro);
+}
+
+.asig-panel {
+  background-color: var(--bts-bg-suave);
+  border: 1px solid var(--bts-borde);
+}
+
+.asig-item {
+  background-color: #ffffff;
+  border: 1px solid var(--bts-borde);
+}
+
+.asig-item:has(input[type="checkbox"]:checked) {
+  background-color: var(--bts-superficie);
+  border-color: var(--bts-lila);
+}
+
+.asig-item input[type="checkbox"] {
+  accent-color: var(--bts-lila-hover);
+}
+
+.btn-cancelar-persona {
+  background-color: var(--bts-superficie);
+  color: var(--bts-morado-oscuro);
+  border: 1px solid var(--bts-borde);
+}
+
+.btn-cancelar-persona:hover:not(:disabled) {
+  background-color: #e3d4f8;
+}

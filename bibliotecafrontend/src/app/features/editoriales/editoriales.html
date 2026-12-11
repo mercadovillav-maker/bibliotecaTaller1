@@ -1,0 +1,77 @@
+<div class="gestion-container">
+
+  <h2 class="gestion-titulo">Gestión Editoriales</h2>
+
+  <div class="gestion-barra">
+    <div class="gestion-filtro">
+      <label>Filtro:</label>
+      <input type="text" [(ngModel)]="filtro" (keyup.enter)="buscarAlPresionarEnter()" placeholder="Nombre de la editorial...">
+    </div>
+
+    <div class="gestion-radios">
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === 1" (change)="cambiarEstado(1)">
+        Activos
+      </label>
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === 0" (change)="cambiarEstado(0)">
+        Bajas
+      </label>
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === null" (change)="cambiarEstado(null)">
+        Todos
+      </label>
+    </div>
+
+    <button class="btn-nuevo-personal" (click)="abrirNueva()">+ Nueva Editorial</button>
+  </div>
+
+  <table class="gestion-tabla">
+    <thead>
+      <tr>
+        <th>Nombre de la Editorial</th>
+        <th>Estado</th>
+        <th>M</th>
+        <th>B</th>
+        <th>H</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let editorial of pagina()?.contenido ?? []">
+        <td>{{ editorial.nombre }}</td>
+        <td>{{ editorial.estado === 1 ? '🟢 Activo' : '🔴 Baja' }}</td>
+        <td>
+          <button class="icono-accion" title="Modificar" (click)="abrirEditar(editorial)">✏️</button>
+        </td>
+        <td>
+          <button class="icono-accion" title="Dar de baja" *ngIf="editorial.estado === 1" (click)="pedirBaja(editorial)">🚫</button>
+        </td>
+        <td>
+          <button class="icono-accion" title="Habilitar" *ngIf="editorial.estado === 0" (click)="pedirHabilitar(editorial)">🔄</button>
+        </td>
+      </tr>
+      <tr *ngIf="(pagina()?.contenido ?? []).length === 0">
+        <td colspan="5" class="sin-datos">No hay editoriales registradas.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gestion-paginador" *ngIf="(pagina()?.totalPaginas ?? 0) > 1">
+    <button (click)="irAPagina(paginaActual - 1)" [disabled]="paginaActual === 0">&lt;&lt;</button>
+    <button *ngFor="let numero of numerosDePagina" [class.pagina-activa]="numero === paginaActual"
+      (click)="irAPagina(numero)">
+      {{ numero + 1 }}
+    </button>
+    <button (click)="irAPagina(paginaActual + 1)"
+      [disabled]="paginaActual >= (pagina()?.totalPaginas ?? 1) - 1">&gt;&gt;</button>
+  </div>
+
+</div>
+
+<app-modal-editorial *ngIf="mostrarModalEditorial()" [editorial]="editorialSeleccionada"
+  (guardado)="onEditorialGuardada()" (cancelar)="cerrarModalEditorial()">
+</app-modal-editorial>
+
+<app-modal-confirmar *ngIf="accionPendiente()" [pregunta]="textoConfirmacionPendiente"
+  (aceptar)="confirmarAccionPendiente()" (cancelar)="cancelarAccionPendiente()">
+</app-modal-confirmar>

@@ -1,0 +1,120 @@
+<div class="gestion-container">
+  <h2 class="gestion-titulo">Gestión Devoluciones</h2>
+
+  <div class="gestion-barra">
+    <div class="gestion-filtro">
+      <label>Fecha Inicio:</label>
+      <input type="date" [(ngModel)]="fechaInicio" (change)="buscar()">
+    </div>
+
+    <div class="gestion-filtro">
+      <label>Fecha Fin:</label>
+      <input type="date" [(ngModel)]="fechaFin" (change)="buscar()">
+    </div>
+
+    <div class="gestion-filtro">
+      <label>Estudiante:</label>
+      <input type="text" [(ngModel)]="filtroEstudiante" (keyup.enter)="buscar()" placeholder="Nombre y apellidos...">
+    </div>
+
+    <div class="gestion-filtro">
+      <label>Nro. Préstamo:</label>
+      <input type="number" [(ngModel)]="filtroNroPrestamo" (keyup.enter)="buscar()" placeholder="CodPres...">
+    </div>
+
+    <div class="gestion-radios">
+      <label>
+        <input type="radio" name="filtroDev" [checked]="filtroDetalleEstado === 'DEVUELTOS'" (change)="cambiarFiltroEstado('DEVUELTOS')">
+        Devueltos
+      </label>
+      <label>
+        <input type="radio" name="filtroDev" [checked]="filtroDetalleEstado === 'PRESTADOS'" (change)="cambiarFiltroEstado('PRESTADOS')">
+        Prestados
+      </label>
+    </div>
+  </div>
+
+  <table class="gestion-tabla">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>CodPres.</th>
+        <th>Fecha</th>
+        <th>Estudiante</th>
+        <th>F. Inicio</th>
+        <th>F. Fin</th>
+        <th>Tipo Pres.</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of prestamos" (click)="seleccionarPrestamo(p)" [class.fila-activa]="prestamoSeleccionado?.codp === p.codp">
+        <td>
+          <input type="radio" name="selPrestamo" [checked]="prestamoSeleccionado?.codp === p.codp" (change)="seleccionarPrestamo(p)">
+        </td>
+        <td>{{ p.codp }}</td>
+        <td>{{ p.fecha }}</td>
+        <td>{{ p.nombrePersona }}</td>
+        <td>{{ p.fini }}</td>
+        <td>{{ p.ffin }}</td>
+        <td>{{ p.tipopres === 1 ? 'Domicilio' : 'Sala' }}</td>
+        <td>{{ p.estado === 1 ? '🟢 Activo' : '🔴 Baja' }}</td>
+      </tr>
+      <tr *ngIf="prestamos.length === 0">
+        <td colspan="8" class="sin-datos">No se encontraron préstamos con los filtros seleccionados.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gestion-paginador" *ngIf="totalPaginas > 1">
+    <button (click)="cambiarPagina(paginaActual - 1)" [disabled]="paginaActual === 0">&lt;&lt;</button>
+    <button *ngFor="let numero of numerosDePagina"
+      [class.pagina-activa]="numero === paginaActual"
+      (click)="cambiarPagina(numero)">
+      {{ numero + 1 }}
+    </button>
+    <button (click)="cambiarPagina(paginaActual + 1)" [disabled]="paginaActual >= totalPaginas - 1">&gt;&gt;</button>
+  </div>
+
+  <div class="detalle-seccion" *ngIf="prestamoSeleccionado">
+    <h3 class="detalle-titulo">DETALLE DE PRÉSTAMO (Nro. {{ prestamoSeleccionado.codp }})</h3>
+    <table class="gestion-tabla">
+      <thead>
+        <tr>
+          <th>Cod.Inv.</th>
+          <th>Título Ejemplar</th>
+          <th>Estado</th>
+          <th>Devolver</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let d of prestamoSeleccionado.detalle">
+          <td>{{ d.codinv }}</td>
+          <td>{{ d.tituloTexto || ('Texto #' + d.codt) }}</td>
+          <td>{{ d.estado === 1 ? 'Prestado' : 'Devuelto' }}</td>
+          <td>
+            <input type="checkbox"
+              [checked]="d.estado === 0 || seleccionados.has(d.codinv)"
+              [disabled]="d.estado === 0"
+              (change)="toggleEjemplar(d)">
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="acciones-guardar">
+      <button class="btn-guardar-dev" (click)="pedirGuardarDevolucion()" [disabled]="seleccionados.size === 0">
+        Guardar Devolución
+      </button>
+    </div>
+  </div>
+</div>
+
+<app-modal-confirmar
+  *ngIf="mostrarConfirmar"
+  [pregunta]="preguntaConfirmar"
+  (aceptar)="ejecutarGuardarDevolucion()"
+  (cancelar)="mostrarConfirmar = false">
+</app-modal-confirmar>
+
+<app-modal-mensaje></app-modal-mensaje>

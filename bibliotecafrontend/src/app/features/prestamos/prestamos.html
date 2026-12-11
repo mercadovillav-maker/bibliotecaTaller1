@@ -1,0 +1,88 @@
+<div class="gestion-container">
+
+  <h2 class="gestion-titulo">Gestión Préstamos</h2>
+
+  <div class="gestion-barra">
+    <div class="gestion-filtro">
+      <label>CI Persona:</label>
+      <input type="number" [(ngModel)]="filtroCi" (keyup.enter)="buscar()" placeholder="CI del usuario...">
+    </div>
+
+    <div class="gestion-radios">
+      <label>
+        <input type="radio" name="estado" [checked]="filtroEstado === 1" (change)="cambiarEstado(1)">
+        Activos
+      </label>
+      <label>
+        <input type="radio" name="estado" [checked]="filtroEstado === 0" (change)="cambiarEstado(0)">
+        Anulados
+      </label>
+      <label>
+        <input type="radio" name="estado" [checked]="filtroEstado === undefined" (change)="cambiarEstado(undefined)">
+        Todos
+      </label>
+    </div>
+
+    <button class="btn-nuevo-personal" (click)="abrirModalCrear()">+ Nuevo Préstamo</button>
+  </div>
+
+  <table class="gestion-tabla">
+    <thead>
+      <tr>
+        <th>Nro.</th>
+        <th>Fecha</th>
+        <th>Persona</th>
+        <th>Desde</th>
+        <th>Hasta</th>
+        <th>Tipo</th>
+        <th>Estado</th>
+        <th>Ejemplares</th>
+        <th>A</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of prestamos">
+        <td>{{ p.codp }}</td>
+        <td>{{ p.fecha }}</td>
+        <td>{{ p.nombrePersona }}</td>
+        <td>{{ p.fini }}</td>
+        <td>{{ p.ffin }}</td>
+        <td>{{ p.tipopres === 1 ? 'Domicilio' : 'Sala' }}</td>
+        <td>{{ p.estado === 1 ? '🟢 Activo' : '🔴 Anulado' }}</td>
+        <td>{{ p.detalle.length }}</td>
+        <td>
+          <button class="icono-accion" title="Anular" *ngIf="p.estado === 1" (click)="confirmarAnular(p)">🚫</button>
+        </td>
+      </tr>
+      <tr *ngIf="prestamos.length === 0">
+        <td colspan="9" class="sin-datos">No hay préstamos registrados.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gestion-paginador" *ngIf="totalPaginas > 1">
+    <button (click)="cambiarPagina(paginaActual - 1)" [disabled]="paginaActual === 0">&lt;&lt;</button>
+    <button *ngFor="let numero of numerosDePagina"
+      [class.pagina-activa]="numero === paginaActual"
+      (click)="cambiarPagina(numero)">
+      {{ numero + 1 }}
+    </button>
+    <button (click)="cambiarPagina(paginaActual + 1)" [disabled]="paginaActual >= totalPaginas - 1">&gt;&gt;</button>
+  </div>
+
+</div>
+
+<app-modal-prestamo
+  *ngIf="mostrarCrear"
+  (guardado)="mostrarCrear = false; cargar()"
+  (cerrado)="mostrarCrear = false">
+</app-modal-prestamo>
+
+<app-modal-confirmar
+  *ngIf="mostrarConfirmar"
+  [pregunta]="preguntaConfirmar"
+  (aceptar)="ejecutarAnular()"
+  (cancelar)="mostrarConfirmar = false">
+</app-modal-confirmar>
+
+<app-modal-mensaje *ngIf="mensajeService.estado().visible"></app-modal-mensaje>

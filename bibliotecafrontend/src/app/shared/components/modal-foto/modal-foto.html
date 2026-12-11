@@ -1,0 +1,29 @@
+<div class="modal-overlay">
+  <div class="modal-foto-card">
+
+    <div class="modal-foto-titulo">Modificar Foto..</div>
+
+    <div class="modal-foto-cuerpo">
+      <label>Nueva Foto:</label>
+      <div class="modal-foto-input">
+        <span class="modal-foto-nombre">{{ nombreArchivo() || 'Ningún archivo seleccionado' }}</span>
+        <label class="btn-browse">
+          Browse
+          <input type="file"
+                 accept=".png,.jpg,.jpeg,.gif,.webp,image/png,image/jpeg,image/gif,image/webp"
+                 (change)="onArchivoSeleccionado($event)"
+                 hidden>
+        </label>
+      </div>
+      <p class="modal-foto-ayuda">Formatos permitidos: PNG, JPG, GIF o WEBP (máx. 5 MB)</p>
+    </div>
+
+    <div class="modal-foto-botones">
+      <button class="btn-modificar" [disabled]="!nombreArchivo() || guardando()" (click)="modificar()">
+        {{ guardando() ? 'Guardando...' : 'Modificar' }}
+      </button>
+      <button class="btn-cancelar-foto" (click)="onCancelar()">Cancelar</button>
+    </div>
+
+  </div>
+</div>

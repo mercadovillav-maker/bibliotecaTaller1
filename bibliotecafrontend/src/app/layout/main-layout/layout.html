@@ -1,0 +1,116 @@
+<div class="app-shell">
+
+  <aside class="sidebar" [class.colapsado]="!menuAbierto()">
+
+    <div class="sidebar-logo">
+      <img src="/logo-biblioteca.webp" alt="Logo Biblioteca UAJMS">
+    </div>
+
+    <nav class="sidebar-menu" [class.oculto]="!menuAbierto()">
+
+      <p class="menu-etiqueta">Menú principal</p>
+
+      <a class="menu-item menu-inicio" routerLink="/" routerLinkActive="menu-item-activo"
+        [routerLinkActiveOptions]="{ exact: true }">
+        <span class="menu-texto">Inicio</span>
+      </a>
+
+      <!-- Sin sesión -->
+      <button class="menu-item menu-acceso" *ngIf="!conectado()" (click)="toggleConexion()">
+        <span class="menu-texto">Acceder a tu cuenta</span>
+      </button>
+
+      <!-- Con sesión: grupos tipo acordeón -->
+      <div class="menu-grupo" *ngFor="let menu of menus()" [class.abierto]="grupoAbierto(menu.codm)">
+
+        <button class="menu-grupo-titulo" (click)="toggleGrupo(menu.codm)"
+          [attr.aria-expanded]="grupoAbierto(menu.codm)">
+          <span class="menu-grupo-inicial">{{ inicial(menu.nombre) }}</span>
+          <span class="menu-grupo-nombre">{{ menu.nombre }}</span>
+          <span class="menu-flecha" [class.abierto]="grupoAbierto(menu.codm)">▾</span>
+        </button>
+
+        <div class="menu-grupo-items" *ngIf="grupoAbierto(menu.codm)">
+          <a *ngFor="let proceso of menu.procesos" class="menu-item" [routerLink]="proceso.enlace"
+            routerLinkActive="menu-item-activo">
+            <span class="menu-texto">{{ proceso.nombre }}</span>
+          </a>
+        </div>
+
+      </div>
+    </nav>
+
+    <p class="sidebar-pie" [class.oculto]="!menuAbierto()">Un espacio para aprender</p>
+
+  </aside>
+
+  <div class="main-column">
+
+    <header class="topbar">
+
+      <div class="topbar-izquierda">
+        <button class="btn-menu-toggle" (click)="toggleMenu()">☰</button>
+        <span class="topbar-fecha">{{ fechaLiteral() }}</span>
+        
+      </div>
+      <div class="topbar-roles" *ngIf="conectado()">
+        <label class="roles-label">Rol</label>
+        <select class="roles-select" [ngModel]="rolSeleccionado()" (ngModelChange)="seleccionarRol($event)">
+          <option *ngFor="let rol of roles()" [ngValue]="rol">{{ rol.nombre }}</option>
+        </select>
+      </div>
+
+      <div class="topbar-usuario">
+        <div class="usuario-wrapper">
+          <button class="usuario-icono" (click)="toggleMenuUsuario()">
+            <img *ngIf="conectado() && authService.foto() as f" [src]="'http://localhost:8081/fotos/' + f"
+              class="usuario-mini">
+            <span *ngIf="!(conectado() && authService.foto())">👤</span>
+          </button>
+          <span class="usuario-nombre-top">{{ nombreUsuario() }}</span>
+
+          <div class="usuario-panel" *ngIf="menuUsuarioAbierto()">
+
+            <div class="usuario-panel-top">
+              <div class="usuario-foto-wrapper">
+                <div class="usuario-foto-hover" (click)="abrirModalFoto()">
+                  <img *ngIf="authService.foto() as fotoArchivo" [src]="'http://localhost:8081/fotos/' + fotoArchivo"
+                    class="usuario-foto-img">
+                  <div *ngIf="!authService.foto()" class="usuario-foto">👤</div>
+                  <div class="usuario-foto-overlay">Cambiar foto</div>
+                </div>
+              </div>
+
+              <p class="usuario-nombre">{{ conectado() ? nombreUsuario() : 'Invitado' }}</p>
+            </div>
+
+            <button class="btn-conectar" [class.desconectar]="conectado()" (click)="toggleConexion()">
+              {{ conectado() ? 'Desconectarse' : 'Conectarse' }}
+            </button>
+
+          </div>
+        </div>
+      </div>
+
+    </header>
+
+    <main class="area-contenidos">
+      <div class="area-contenidos-scroll">
+        <ng-content></ng-content>
+      </div>
+    </main>
+
+  </div>
+
+</div>
+
+<div class="login-overlay" *ngIf="loginAbierto()">
+  <app-login (loginExitoso)="onLoginExitoso()" (cancelar)="cerrarModalLogin()">
+  </app-login>
+</div>
+
+<app-modal-foto *ngIf="fotoModalAbierto()" [codper]="authService.codper()!"
+  (fotoActualizada)="onFotoActualizada($event)" (cancelar)="cerrarModalFoto()">
+</app-modal-foto>
+
+<app-modal-mensaje></app-modal-mensaje>

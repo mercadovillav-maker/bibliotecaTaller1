@@ -1,0 +1,119 @@
+<div class="busqueda-container">
+  <fieldset class="panel-filtros">
+    <legend>Buscar Ejemplares por :</legend>
+
+    <div class="campo-filtro">
+      <label>Título:</label>
+      <input type="text" [(ngModel)]="filtroTitulo" (keyup.enter)="buscar(0)" placeholder="Ingrese título...">
+    </div>
+
+    <div class="campo-filtro">
+      <label>Autor:</label>
+      <input type="text" [(ngModel)]="filtroAutor" (keyup.enter)="buscar(0)" placeholder="Ingrese autor...">
+    </div>
+
+    <div class="campo-filtro">
+      <label>Areas:</label>
+      <select [(ngModel)]="codaSeleccionada" (change)="buscar(0)">
+        <option [ngValue]="null">Seleccionar una Área ..</option>
+        <option *ngFor="let a of areas()" [ngValue]="a.coda">{{ a.nombre }}</option>
+      </select>
+    </div>
+
+    <div class="campo-filtro">
+      <label>Editoriales:</label>
+      <select [(ngModel)]="codeSeleccionada" (change)="buscar(0)">
+        <option [ngValue]="null">Seleccionar una Editorial ..</option>
+        <option *ngFor="let e of editoriales()" [ngValue]="e.code">{{ e.nombre }}</option>
+      </select>
+    </div>
+
+    <div class="campo-filtro">
+      <label>Tipos:</label>
+      <select [(ngModel)]="codtipoSeleccionado" (change)="buscar(0)">
+        <option [ngValue]="null">Seleccionar un Tipo ..</option>
+        <option *ngFor="let tp of tipos()" [ngValue]="tp.codtipo">{{ tp.nombre }}</option>
+      </select>
+    </div>
+
+    <div class="acciones-filtro">
+      <button type="button" class="btn-buscar" (click)="buscar(0)">Buscar</button>
+      <button type="button" class="btn-limpiar" (click)="limpiarFiltros()">Limpiar</button>
+    </div>
+  </fieldset>
+
+  <fieldset class="panel-resultados">
+    <legend>Resultados de Busqueda:</legend>
+    <div class="contador-resultados">[Cantidades encontradas : {{ totalElementos() }}]</div>
+
+    <table class="tabla-resultados">
+      <thead>
+        <tr>
+          <th class="col-num">#</th>
+          <th>EJEMPLARES ENCONTRADOS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of resultados(); let i = index">
+          <td class="col-num">{{ paginaActual * 15 + i + 1 }}</td>
+          <td>
+            <a href="javascript:void(0)" class="enlace-ejemplar" (click)="visualizarEjemplar(item)">
+              [{{ item.titulo }}]
+            </a>
+            <div class="meta-ejemplar">
+              [{{ item.autoresTexto }}, {{ nombreEditorial(item.code) }}, {{ item.fechapub || 's/f' }}, {{ nombreArea(item.coda) }}, {{ item.tipoNombre || 'General' }}]
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="resultados().length === 0">
+          <td colspan="2" class="sin-datos">No se encontraron ejemplares con los criterios indicados.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="paginador" *ngIf="totalPaginas > 0">
+      <button (click)="buscar(paginaActual - 1)" [disabled]="paginaActual === 0">&lt;&lt;</button>
+      <button *ngFor="let p of numerosDePagina"
+        [class.pagina-activa]="p === paginaActual"
+        (click)="buscar(p)">
+        {{ p + 1 }}
+      </button>
+      <button (click)="buscar(paginaActual + 1)" [disabled]="paginaActual >= totalPaginas - 1">&gt;&gt;</button>
+    </div>
+  </fieldset>
+
+  <!-- Pantalla B-20.1: Visualizar un Ejemplar -->
+  <fieldset class="panel-visor" *ngIf="ejemplarSeleccionado() as sel">
+    <legend>Vista Ejemplar:</legend>
+
+    <div class="cabecera-visor">
+      <div>
+        <div class="titulo-visor">[{{ sel.titulo }}]</div>
+        <div class="meta-visor">
+          [{{ sel.autoresTexto }}, {{ nombreEditorial(sel.code) }}, {{ sel.fechapub || 's/f' }}, {{ nombreArea(sel.coda) }}, {{ sel.tipoNombre || 'General' }}]
+        </div>
+      </div>
+      <div class="controles-visor">
+        <button type="button" (click)="cambiarZoom(-10)">-</button>
+        <span>{{ zoomPorcentaje() }}%</span>
+        <button type="button" (click)="cambiarZoom(10)">+</button>
+        <button type="button" *ngIf="pdfUrlSegura()" (click)="abrirEnNuevaPestana()">Abrir PDF</button>
+        <button type="button" class="btn-cerrar" (click)="cerrarVisor()">Cerrar</button>
+      </div>
+    </div>
+
+    <div class="marco-visor" *ngIf="pdfUrlSegura() as urlPdf">
+      <iframe
+        [src]="urlPdf"
+        class="iframe-pdf"
+        [style.transform]="'scale(' + (zoomPorcentaje() / 100) + ')'"
+        [style.transformOrigin]="'top center'"
+        title="Vista del ejemplar seleccionado">
+      </iframe>
+    </div>
+
+    <div class="aviso-sin-pdf" *ngIf="errorDocumento() as errMsg">
+      {{ errMsg }}
+    </div>
+  </fieldset>
+</div>

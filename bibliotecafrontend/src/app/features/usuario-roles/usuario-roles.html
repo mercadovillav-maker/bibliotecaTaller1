@@ -1,0 +1,37 @@
+<div class="gestion-container">
+
+  <h2 class="gestion-titulo">Asignar roles a un usuario</h2>
+
+  <div class="asig-seleccion">
+    <label>Usuario:</label>
+    <select [(ngModel)]="codper" (ngModelChange)="onUsuarioCambiado()">
+      <option [ngValue]="null">-- Seleccione un usuario --</option>
+      <option *ngFor="let u of usuarios()" [ngValue]="u.codper">{{ nombreUsuario(u) }}</option>
+    </select>
+  </div>
+
+  <div class="asig-panel" *ngIf="codper !== null">
+    <p class="asig-ayuda">Activa o desactiva los roles correspondientes. Los permisos y menús visibles se actualizarán según los roles seleccionados.</p>
+
+    <div class="asig-lista">
+      <label class="asig-item" *ngFor="let r of roles()">
+        <input type="checkbox" [checked]="marcado(r.codr)" (change)="alternar(r.codr)">
+        <span class="asig-nombre">{{ r.nombre }}</span>
+      </label>
+      <p class="sin-datos" *ngIf="roles().length === 0">No hay roles activos.</p>
+    </div>
+
+    <div class="asig-botones">
+      <button class="btn-guardar-persona" [disabled]="!hayCambios || guardando()" (click)="pedirGuardar()">
+        {{ guardando() ? 'Guardando...' : 'Guardar cambios' }}
+      </button>
+      <button class="btn-cancelar-persona" [disabled]="!hayCambios" (click)="descartar()">Descartar</button>
+    </div>
+  </div>
+
+</div>
+
+<app-modal-confirmar *ngIf="mostrarConfirmacion()"
+  pregunta="¿Seguro de guardar los roles asignados a este usuario?"
+  (aceptar)="confirmarGuardar()" (cancelar)="cancelarGuardar()">
+</app-modal-confirmar>

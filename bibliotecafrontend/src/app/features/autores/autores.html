@@ -1,0 +1,81 @@
+<div class="gestion-container">
+
+  <h2 class="gestion-titulo">Gestión Autores</h2>
+
+  <div class="gestion-barra">
+    <div class="gestion-filtro">
+      <label>Filtro:</label>
+      <input type="text" [(ngModel)]="filtro" (keyup.enter)="buscarAlPresionarEnter()" placeholder="Apellidos y nombres...">
+    </div>
+
+    <div class="gestion-radios">
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === 1" (change)="cambiarEstado(1)">
+        Activos
+      </label>
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === 0" (change)="cambiarEstado(0)">
+        Bajas
+      </label>
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === null" (change)="cambiarEstado(null)">
+        Todos
+      </label>
+    </div>
+
+    <button class="btn-nuevo-personal" (click)="abrirNuevo()">+ Nuevo Autor</button>
+  </div>
+
+  <table class="gestion-tabla">
+    <thead>
+      <tr>
+        <th>Apellidos y Nombres</th>
+        <th>Estado</th>
+        <th>M</th>
+        <th>B</th>
+        <th>H</th>
+        <th>V</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let autor of pagina()?.contenido ?? []">
+        <td>{{ nombreCompleto(autor) }}</td>
+        <td>{{ autor.estado === 1 ? '🟢 Activo' : '🔴 Baja' }}</td>
+        <td>
+          <button class="icono-accion" title="Modificar" (click)="abrirEditar(autor)">✏️</button>
+        </td>
+        <td>
+          <button class="icono-accion" title="Dar de baja" *ngIf="autor.estado === 1" (click)="pedirBaja(autor)">🚫</button>
+        </td>
+        <td>
+          <button class="icono-accion" title="Habilitar" *ngIf="autor.estado === 0" (click)="pedirHabilitar(autor)">🔄</button>
+        </td>
+        <td>
+          <button class="icono-accion" title="Ver datos" (click)="abrirVer(autor)">🖨️</button>
+        </td>
+      </tr>
+      <tr *ngIf="(pagina()?.contenido ?? []).length === 0">
+        <td colspan="6" class="sin-datos">No hay autores registrados.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gestion-paginador" *ngIf="(pagina()?.totalPaginas ?? 0) > 1">
+    <button (click)="irAPagina(paginaActual - 1)" [disabled]="paginaActual === 0">&lt;&lt;</button>
+    <button *ngFor="let numero of numerosDePagina" [class.pagina-activa]="numero === paginaActual"
+      (click)="irAPagina(numero)">
+      {{ numero + 1 }}
+    </button>
+    <button (click)="irAPagina(paginaActual + 1)"
+      [disabled]="paginaActual >= (pagina()?.totalPaginas ?? 1) - 1">&gt;&gt;</button>
+  </div>
+
+</div>
+
+<app-modal-autor *ngIf="mostrarModalAutor()" [autor]="autorSeleccionado" [soloLectura]="modoSoloLectura"
+  (guardado)="onAutorGuardado()" (cancelar)="cerrarModalAutor()">
+</app-modal-autor>
+
+<app-modal-confirmar *ngIf="accionPendiente()" [pregunta]="textoConfirmacionPendiente"
+  (aceptar)="confirmarAccionPendiente()" (cancelar)="cancelarAccionPendiente()">
+</app-modal-confirmar>

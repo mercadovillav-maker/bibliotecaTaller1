@@ -1,0 +1,43 @@
+<!-- SIN SESIÓN: portada de bienvenida -->
+<section class="portada" *ngIf="!conectado()">
+  <div class="hero">
+   <div class="hero-texto">
+  <span class="hero-etiqueta">Bienvenido a tu biblioteca</span>
+  <h1>Lee, investiga y transforma tu mente.</h1>
+  <p>Accede a nuestra colección completa de forma rápida y sencilla.<br>
+     Identifícate para continuar.</p>
+  <button class="btn-hero" (click)="acceder()">Iniciar sesión →</button>
+</div>
+    <svg class="hero-dibujo" viewBox="0 0 260 220" aria-hidden="true">
+      <circle cx="140" cy="100" r="84" fill="#fde68a" opacity="0.7"/>
+      <rect x="20"  y="70" width="52" height="130" rx="4" fill="#f97316" transform="rotate(-8 46 135)"/>
+      <rect x="82"  y="40" width="62" height="160" rx="4" fill="#1e293b"/>
+      <rect x="154" y="62" width="48" height="138" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+      <rect x="10" y="198" width="230" height="6" rx="3" fill="#475569"/>
+    </svg>
+  </div>
+
+  <div class="bienvenida">
+    <div>
+      <span class="hero-etiqueta">Acceso y soporte</span>
+      <h2>El punto de partida para tu próxima investigación.</h2>
+    </div>
+    <p>Acércate al mostrador de atención si aún no cuentas con tus credenciales de acceso.</p>
+  </div>
+</section>
+
+<!-- CON SESIÓN: saludo y accesos rápidos a los menús del rol -->
+<section class="portada" *ngIf="conectado()">
+  <div class="saludo">
+    <span class="hero-etiqueta">Espacio de gestión</span>
+    <h1>Bienvenido, {{ nombre() }}</h1>
+    <p>Selecciona un módulo para gestionar los servicios y recursos de la biblioteca.</p>
+  </div>
+
+  <div class="tarjetas">
+    <article class="tarjeta" *ngFor="let menu of ui.menus()">
+      <h3>{{ menu.nombre }}</h3>
+      <a *ngFor="let p of menu.procesos" [routerLink]="p.enlace">{{ p.nombre }}</a>
+    </article>
+  </div>
+</section>

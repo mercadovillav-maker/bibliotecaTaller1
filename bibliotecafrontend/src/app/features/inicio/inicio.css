@@ -1,0 +1,46 @@
+.portada { max-width: 1000px; margin: 0 auto; }
+
+.hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  background: linear-gradient(135deg, #f3ecff 0%, #e2d4fb 100%);
+  border-radius: 16px; padding: 40px 48px;
+}
+.hero-etiqueta {
+  display: block; font-size: 11px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: #6a4bb0; margin-bottom: 12px;
+}
+.hero h1 { font-size: 40px; line-height: 1.1; margin: 0 0 16px; color: #3b2a63; max-width: 420px; }
+.hero p  { color: #5b4a85; margin: 0 0 24px; line-height: 1.6; }
+.btn-hero {
+  background: #3b2a63; color: #fff; border: none; border-radius: 6px;
+  padding: 12px 22px; font-size: 14px; cursor: pointer; transition: background .15s;
+}
+.btn-hero:hover { background: #8e6bd1; }
+.hero-dibujo { width: 260px; flex-shrink: 0; }
+
+.bienvenida {
+  display: flex; justify-content: space-between; gap: 32px; align-items: flex-end;
+  padding: 32px 8px;
+}
+.bienvenida h2 { margin: 0; font-size: 24px; color: #3b2a63; max-width: 360px; }
+.bienvenida p  { margin: 0; max-width: 280px; font-size: 13px; color: #7c6aa6; }
+
+.saludo { padding: 8px 4px 24px; }
+.saludo h1 { margin: 0 0 8px; color: #3b2a63; }
+.saludo p  { margin: 0; color: #7c6aa6; }
+
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.tarjeta {
+  background: #fff; border: 1px solid #e3d9f5; border-radius: 12px; padding: 20px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.tarjeta h3 { margin: 0 0 8px; font-size: 15px; color: #3b2a63; }
+.tarjeta a  { color: #5b4a85; text-decoration: none; font-size: 14px; padding: 4px 0; }
+.tarjeta a:hover { color: #8e6bd1; }
+
+@media (max-width: 768px) {
+  .hero { flex-direction: column; padding: 28px 20px; text-align: left; }
+  .hero h1 { font-size: 30px; }
+  .hero-dibujo { width: 180px; align-self: center; }
+  .bienvenida { flex-direction: column; align-items: flex-start; }
+}

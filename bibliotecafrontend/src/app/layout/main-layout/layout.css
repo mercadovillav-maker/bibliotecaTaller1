@@ -1,0 +1,487 @@
+.app-shell {
+  display: flex;
+  height: 100vh;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #3b1764 0%, #240d42 100%);
+  display: flex;
+  flex-direction: column;
+  color: #f5effc;
+  transition: width 0.2s ease;
+}
+
+.sidebar.colapsado {
+  width: 88px;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-logo img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.sidebar-menu {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 12px 0;
+  overflow-y: auto;
+}
+
+.sidebar-menu.oculto {
+  display: none;
+}
+
+.menu-etiqueta {
+  margin: 4px 20px 8px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #b794f4;
+}
+
+.menu-inicio,
+.menu-acceso {
+  width: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.menu-grupo {
+  flex-shrink: 0;
+  margin: 6px 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.menu-grupo.abierto {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.menu-grupo-titulo {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px;
+  background: transparent;
+  border: none;
+  color: #f5effc;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.menu-grupo-titulo:hover {
+  color: #d8b4fe;
+}
+
+.menu-grupo-inicial {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: #8b5cf6;
+  color: #fff;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-grupo-nombre {
+  flex: 1;
+}
+
+.menu-flecha {
+  font-size: 12px;
+  color: #c4b5fd;
+  transition: transform 0.2s ease;
+}
+
+.menu-flecha.abierto {
+  transform: rotate(180deg);
+}
+
+.menu-grupo-items {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 6px;
+}
+
+.menu-grupo-items .menu-item {
+  padding: 9px 12px 9px 46px;
+  font-size: 13px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  color: #e4d7f7;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.menu-item:hover {
+  background: rgba(167, 139, 250, 0.18);
+  color: #e9d5ff;
+}
+
+.menu-item-activo {
+  background: rgba(167, 139, 250, 0.22);
+  color: #f3e8ff;
+  font-weight: 600;
+}
+
+.sidebar-pie {
+  margin: 0;
+  padding: 14px 20px;
+  font-size: 11px;
+  color: #b794f4;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-pie.oculto {
+  display: none;
+}
+
+.roles-label {
+  font-size: 12px;
+  color: #5b21b6;
+  margin-right: 8px;
+}
+
+.usuario-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.usuario-nombre-top {
+  font-size: 13px;
+  color: #3b2667;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.usuario-mini {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.menu-icon {
+  font-size: 16px;
+}
+
+.main-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  height: 60px;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-areas: "izquierda centro derecha";
+  align-items: center;
+  padding: 0 24px;
+  background: #ffffff;
+  border-bottom: 1px solid #e4d7f7;
+}
+
+.topbar-izquierda {
+  grid-area: izquierda;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn-menu-toggle {
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #4c1d95;
+  flex-shrink: 0;
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+
+.btn-menu-toggle:hover {
+  background: #f5effc;
+}
+
+.topbar-fecha {
+  font-size: 14px;
+  color: #5b21b6;
+}
+
+.topbar-roles {
+  grid-area: centro;
+  justify-self: center;
+}
+
+.topbar-usuario {
+  grid-area: derecha;
+  justify-self: end;
+  position: relative;
+}
+
+.roles-select {
+  padding: 6px 10px;
+  border: 1px solid #d8c6f2;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #3b2667;
+  background: #fdfaff;
+  cursor: pointer;
+  max-width: 180px;
+}
+
+.roles-select:focus {
+  outline: none;
+  border-color: #9b6bff;
+  box-shadow: 0 0 0 3px rgba(155, 107, 255, 0.16);
+}
+
+.usuario-icono {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #8b5cf6;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.usuario-icono:hover {
+  background: #7c3aed;
+}
+
+.usuario-panel {
+  position: absolute;
+  right: 0;
+  left: auto;
+  top: 46px;
+  background: white;
+  border: 1px solid #e4d7f7;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(91, 33, 182, 0.14);
+  padding: 16px;
+  width: 200px;
+  z-index: 10;
+}
+
+.usuario-panel-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.usuario-nombre {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2b1e42;
+  margin: 0;
+  padding-top: 8px;
+  text-align: left;
+  flex: 1;
+}
+
+.usuario-foto-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+}
+
+.usuario-foto {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #c4b5fd;
+  color: #3b1764;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.usuario-foto-hover {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.usuario-foto-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.usuario-foto-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(43, 30, 66, 0.65);
+  color: white;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.usuario-foto-hover:hover .usuario-foto-overlay {
+  opacity: 1;
+}
+
+.btn-cambiar-foto {
+  border: none;
+  background: transparent;
+  color: #7c3aed;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.btn-cambiar-foto:hover {
+  color: #5b21b6;
+  text-decoration: underline;
+}
+
+.btn-conectar {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 6px;
+  background: #8b5cf6;
+  color: white;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.15s;
+}
+
+.btn-conectar:hover {
+  background: #7c3aed;
+}
+
+.btn-conectar.desconectar {
+  background: #dc2626;
+}
+
+.btn-conectar.desconectar:hover {
+  background: #b91c1c;
+}
+
+/* Área de contenidos: caja exterior fija (aquí se anclan las ventanas)
+   y zona interior con scroll (aquí vive la pantalla) */
+.area-contenidos {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  background: #f5effc;
+}
+
+.area-contenidos-scroll {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 20px;
+}
+
+.login-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(43, 30, 66, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .menu-item {
+    white-space: normal;
+    padding: 12px 20px;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: auto;
+    min-height: 56px;
+    padding: 10px 16px;
+    flex-wrap: nowrap;
+  }
+
+  .topbar-fecha {
+    font-size: 12px;
+  }
+
+  .roles-select {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+
+  .usuario-panel {
+    right: 0;
+    left: auto;
+    transform: none;
+  }
+}

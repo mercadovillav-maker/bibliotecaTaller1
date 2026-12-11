@@ -1,0 +1,47 @@
+<div class="modal-overlay">
+  <div class="modal-persona-card">
+
+    <div class="modal-persona-titulo">{{ titulo }}</div>
+
+    <div class="modal-persona-cuerpo">
+
+      <label>Nombre</label>
+      <input type="text" [(ngModel)]="nombre" maxlength="60" [disabled]="soloLectura">
+
+      <label>Ap. Paterno</label>
+      <input type="text" [(ngModel)]="apPaterno" maxlength="40" [disabled]="soloLectura">
+
+      <label>Ap. Materno</label>
+      <input type="text" [(ngModel)]="apMaterno" maxlength="40" [disabled]="soloLectura">
+
+      <label>Género</label>
+      <div class="modal-persona-radios">
+        <label><input type="radio" name="generoAutor" value="M" [(ngModel)]="genero" [disabled]="soloLectura"> Masculino</label>
+        <label><input type="radio" name="generoAutor" value="F" [(ngModel)]="genero" [disabled]="soloLectura"> Femenino</label>
+      </div>
+
+      <p class="modal-persona-error" *ngIf="error()">{{ error() }}</p>
+
+    </div>
+
+    <div class="modal-persona-botones" *ngIf="!soloLectura">
+      <button class="btn-guardar-persona" [disabled]="guardando()" (click)="onGuardarClick()">
+        {{ guardando() ? 'Guardando...' : (esEdicion ? 'Modificar' : 'Guardar') }}
+      </button>
+      <button class="btn-cancelar-persona" (click)="onCancelar()">Cancelar</button>
+    </div>
+
+    <div class="modal-persona-botones" *ngIf="soloLectura">
+      <button class="btn-cancelar-persona" (click)="onCancelar()">Cerrar</button>
+    </div>
+
+  </div>
+
+  <app-modal-confirmar
+    *ngIf="mostrarConfirmacion()"
+    [pregunta]="esEdicion ? '¿Seguro de modificar los datos del autor?' : '¿Seguro de guardar los datos del nuevo autor?'"
+    (aceptar)="confirmarGuardado()"
+    (cancelar)="cancelarConfirmacion()">
+  </app-modal-confirmar>
+
+</div>

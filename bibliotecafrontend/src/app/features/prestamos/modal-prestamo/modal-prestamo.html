@@ -1,0 +1,57 @@
+<div class="modal-overlay" (click)="cerrar()">
+  <div class="modal-persona-card" (click)="$event.stopPropagation()">
+    <div class="modal-persona-titulo">
+      <h3>Nuevo Préstamo</h3>
+      <button class="btn-cerrar" (click)="cerrar()">✕</button>
+    </div>
+    <div class="modal-persona-cuerpo">
+
+      <div class="campo">
+        <label>CI Persona *</label>
+        <input type="number" [(ngModel)]="datos.ci" placeholder="Cédula de identidad" />
+      </div>
+
+      <div class="campo">
+        <label>Tipo de Préstamo *</label>
+        <select [(ngModel)]="datos.tipopres">
+          <option [ngValue]="1">Domicilio</option>
+          <option [ngValue]="2">Sala</option>
+        </select>
+      </div>
+
+      <div class="fila-doble">
+        <div class="campo">
+          <label>Fecha Inicio *</label>
+          <input type="date" [(ngModel)]="datos.fini" />
+        </div>
+        <div class="campo">
+          <label>Fecha Fin *</label>
+          <input type="date" [(ngModel)]="datos.ffin" />
+        </div>
+      </div>
+
+      <div class="campo">
+        <label>Nros. de Inventario *</label>
+        <div class="ejemplares-lista">
+          <div *ngFor="let inv of codinvs; let i = index" class="ejemplar-item">
+            <input type="number" [(ngModel)]="codinvs[i]" placeholder="Nro. inventario" />
+            <button class="btn-quitar" (click)="quitarEjemplar(i)">✕</button>
+          </div>
+        </div>
+        <button class="btn-agregar" (click)="agregarEjemplar()">+ Agregar ejemplar</button>
+      </div>
+
+    </div>
+    <div class="modal-persona-botones">
+      <button class="btn-cancelar" (click)="cerrar()">Cancelar</button>
+      <button class="btn-guardar" (click)="guardar()">Guardar</button>
+    </div>
+  </div>
+
+  <app-modal-confirmar
+    *ngIf="mostrarConfirmacion"
+    pregunta="¿Seguro de registrar este préstamo?"
+    (aceptar)="confirmarGuardar()"
+    (cancelar)="mostrarConfirmacion = false">
+  </app-modal-confirmar>
+</div>

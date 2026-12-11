@@ -1,0 +1,9 @@
+<div class="modal-overlay modal-confirmar-overlay">
+  <div class="modal-confirmar-card">
+    <p class="modal-confirmar-texto">{{ pregunta }}</p>
+    <div class="modal-confirmar-botones">
+      <button class="btn-aceptar" (click)="aceptar.emit()">Aceptar</button>
+      <button class="btn-cancelar-confirmar" (click)="cancelar.emit()">Cancelar</button>
+    </div>
+  </div>
+</div>

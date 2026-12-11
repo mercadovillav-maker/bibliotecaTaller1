@@ -1,0 +1,156 @@
+.gestion-container {
+  padding: 4px;
+}
+
+.gestion-titulo {
+  font-size: 16px;
+  color: #4c1d95;
+  margin: 0 0 16px;
+}
+
+.gestion-barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.gestion-filtro label {
+  display: block;
+  font-size: 12px;
+  color: #5b21b6;
+  margin-bottom: 4px;
+}
+
+.gestion-filtro input {
+  padding: 7px 10px;
+  border: 1px solid #d8c6f2;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #2b1e42;
+  background: #fdfaff;
+}
+
+.gestion-filtro input:focus {
+  outline: none;
+  border-color: #9b6bff;
+  box-shadow: 0 0 0 3px rgba(155, 107, 255, 0.16);
+}
+
+.gestion-radios {
+  display: flex;
+  gap: 16px;
+}
+
+.gestion-radios label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #3b2667;
+  cursor: pointer;
+}
+
+.gestion-radios input[type="radio"] {
+  accent-color: #8b5cf6;
+}
+
+.btn-nuevo-personal {
+  background: #8b5cf6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.btn-nuevo-personal:hover {
+  background: #7c3aed;
+}
+
+.gestion-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.08);
+}
+
+.gestion-tabla th {
+  text-align: left;
+  font-size: 12px;
+  color: #5b21b6;
+  background: #f5effc;
+  border-bottom: 1px solid #e4d7f7;
+  padding: 8px;
+}
+
+.gestion-tabla td {
+  padding: 8px;
+  border-bottom: 1px solid #f3ecfc;
+  font-size: 13px;
+  color: #2b1e42;
+}
+
+.gestion-tabla tbody tr:hover {
+  background: #faf6ff;
+}
+
+.icono-accion {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 2px 4px;
+  color: #6d28d9;
+  border-radius: 4px;
+}
+
+.icono-accion:hover {
+  background: #efe6fa;
+}
+
+.sin-datos {
+  text-align: center;
+  color: #8b7aa8;
+  padding: 24px;
+}
+
+.gestion-paginador {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 16px;
+}
+
+.gestion-paginador button {
+  border: 1px solid #d8c6f2;
+  background: white;
+  color: #3b2667;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.gestion-paginador button:hover:not(:disabled) {
+  background: #f3ecfc;
+  border-color: #b794f4;
+}
+
+.gestion-paginador button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagina-activa {
+  background: #7c3aed !important;
+  color: white !important;
+  border-color: #7c3aed !important;
+}

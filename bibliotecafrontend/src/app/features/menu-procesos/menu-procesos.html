@@ -1,0 +1,38 @@
+<div class="gestion-container">
+
+  <h2 class="gestion-titulo">Asignar procesos a un menú</h2>
+
+  <div class="asig-seleccion">
+    <label>Menú:</label>
+    <select [(ngModel)]="codm" (ngModelChange)="onMenuCambiado()">
+      <option [ngValue]="null">-- Seleccione un menú --</option>
+      <option *ngFor="let m of menus()" [ngValue]="m.codm">{{ m.nombre }}</option>
+    </select>
+  </div>
+
+  <div class="asig-panel" *ngIf="codm !== null">
+    <p class="asig-ayuda">Marca los procesos (pantallas) que aparecerán dentro de este menú.</p>
+
+    <div class="asig-lista">
+      <label class="asig-item" *ngFor="let p of procesos()">
+        <input type="checkbox" [checked]="marcado(p.codp)" (change)="alternar(p.codp)">
+        <span class="asig-nombre">{{ p.nombre }}</span>
+        <small class="asig-detalle">{{ p.enlace }}</small>
+      </label>
+      <p class="sin-datos" *ngIf="procesos().length === 0">No hay procesos activos.</p>
+    </div>
+
+    <div class="asig-botones">
+      <button class="btn-guardar-persona" [disabled]="!hayCambios || guardando()" (click)="pedirGuardar()">
+        {{ guardando() ? 'Guardando...' : 'Guardar cambios' }}
+      </button>
+      <button class="btn-cancelar-persona" [disabled]="!hayCambios" (click)="descartar()">Descartar</button>
+    </div>
+  </div>
+
+</div>
+
+<app-modal-confirmar *ngIf="mostrarConfirmacion()"
+  pregunta="¿Seguro de guardar los procesos asignados a este menú?"
+  (aceptar)="confirmarGuardar()" (cancelar)="cancelarGuardar()">
+</app-modal-confirmar>

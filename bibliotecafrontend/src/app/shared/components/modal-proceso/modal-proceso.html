@@ -1,0 +1,32 @@
+<div class="modal-overlay">
+  <div class="modal-persona-card">
+
+    <div class="modal-persona-titulo">{{ titulo }}</div>
+
+    <div class="modal-persona-cuerpo">
+      <label>Nombre del Proceso</label>
+      <input type="text" [(ngModel)]="nombre" maxlength="40" (keyup.enter)="onGuardarClick()">
+
+      <label>Enlace</label>
+      <input type="text" [(ngModel)]="enlace" maxlength="60" placeholder="/ruta/del/proceso" (keyup.enter)="onGuardarClick()">
+
+      <p class="modal-persona-error" *ngIf="error()">{{ error() }}</p>
+    </div>
+
+    <div class="modal-persona-botones">
+      <button class="btn-guardar-persona" [disabled]="guardando()" (click)="onGuardarClick()">
+        {{ guardando() ? 'Guardando...' : (esEdicion ? 'Modificar' : 'Guardar') }}
+      </button>
+      <button class="btn-cancelar-persona" (click)="onCancelar()">Cancelar</button>
+    </div>
+
+  </div>
+
+  <app-modal-confirmar
+    *ngIf="mostrarConfirmacion()"
+    [pregunta]="esEdicion ? '¿Seguro de modificar los datos del proceso?' : '¿Seguro de guardar los datos del proceso?'"
+    (aceptar)="confirmarGuardado()"
+    (cancelar)="cancelarConfirmacion()">
+  </app-modal-confirmar>
+
+</div>

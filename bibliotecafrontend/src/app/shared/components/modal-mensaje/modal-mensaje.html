@@ -1,0 +1,14 @@
+<div class="toast-contenedor" *ngIf="mensajeService.estado().visible">
+  <div class="toast-card" [ngClass]="mensajeService.estado().tipo">
+
+    <div class="toast-icono">{{ icono() }}</div>
+
+    <div class="toast-texto">
+      <p class="toast-titulo">{{ mensajeService.estado().titulo }}</p>
+      <p class="toast-mensaje">{{ mensajeService.estado().texto }}</p>
+    </div>
+
+    <button class="toast-cerrar" (click)="cerrar()">×</button>
+
+  </div>
+</div>

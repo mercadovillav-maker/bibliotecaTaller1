@@ -1,0 +1,104 @@
+<div class="gestion-container">
+  <h2 class="gestion-titulo">Anulación de Devoluciones</h2>
+
+  <div class="gestion-barra">
+    <div class="gestion-filtro">
+      <label>Fecha Inicio:</label>
+      <input type="date" [(ngModel)]="fechaInicio" (change)="buscar()">
+    </div>
+
+    <div class="gestion-filtro">
+      <label>Fecha Fin:</label>
+      <input type="date" [(ngModel)]="fechaFin" (change)="buscar()">
+    </div>
+
+    <div class="gestion-filtro">
+      <label>Estudiante:</label>
+      <input type="text" [(ngModel)]="filtroEstudiante" (keyup.enter)="buscar()" placeholder="Nombre y apellidos...">
+    </div>
+
+    <div class="gestion-radios">
+      <label>
+        <input type="radio" name="estadoDev" [checked]="filtroEstado === 1" (change)="cambiarEstado(1)">
+        Activos
+      </label>
+      <label>
+        <input type="radio" name="estadoDev" [checked]="filtroEstado === 0" (change)="cambiarEstado(0)">
+        Bajas
+      </label>
+      <label>
+        <input type="radio" name="estadoDev" [checked]="filtroEstado === undefined" (change)="cambiarEstado(undefined)">
+        Todos
+      </label>
+    </div>
+  </div>
+
+  <table class="gestion-tabla">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Cod.Dev.</th>
+        <th>Fecha</th>
+        <th>Estudiante</th>
+        <th>Cod.Pres.</th>
+        <th>Estado</th>
+        <th>B</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let d of devoluciones" (click)="seleccionarDevolucion(d)" [class.fila-activa]="devolucionSeleccionada?.codd === d.codd">
+        <td>
+          <input type="radio" name="selDev" [checked]="devolucionSeleccionada?.codd === d.codd" (change)="seleccionarDevolucion(d)">
+        </td>
+        <td>{{ d.codd }}</td>
+        <td>{{ d.fecha }}</td>
+        <td>{{ d.nombreEstudiante }}</td>
+        <td>{{ d.codp }}</td>
+        <td>{{ d.estado === 1 ? '🟢 Activo' : '🔴 Baja' }}</td>
+        <td>
+          <button class="icono-accion" title="Anular Devolución" *ngIf="d.estado === 1" (click)="confirmarAnular(d); $event.stopPropagation()">🗑️</button>
+        </td>
+      </tr>
+      <tr *ngIf="devoluciones.length === 0">
+        <td colspan="7" class="sin-datos">No hay devoluciones registradas.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gestion-paginador" *ngIf="totalPaginas > 1">
+    <button (click)="cambiarPagina(paginaActual - 1)" [disabled]="paginaActual === 0">&lt;&lt;</button>
+    <button *ngFor="let numero of numerosDePagina"
+      [class.pagina-activa]="numero === paginaActual"
+      (click)="cambiarPagina(numero)">
+      {{ numero + 1 }}
+    </button>
+    <button (click)="cambiarPagina(paginaActual + 1)" [disabled]="paginaActual >= totalPaginas - 1">&gt;&gt;</button>
+  </div>
+
+  <div class="detalle-seccion" *ngIf="devolucionSeleccionada">
+    <h3 class="detalle-titulo">DETALLE DE DEVOLUCIONES (Cod.Dev. {{ devolucionSeleccionada.codd }})</h3>
+    <table class="gestion-tabla">
+      <thead>
+        <tr>
+          <th>Cod.Inv.</th>
+          <th>Título Ejemplar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of devolucionSeleccionada.detalle">
+          <td>{{ item.codinv }}</td>
+          <td>{{ item.tituloEjemplar || ('Texto #' + item.codt) }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<app-modal-confirmar
+  *ngIf="mostrarConfirmar"
+  [pregunta]="preguntaConfirmar"
+  (aceptar)="ejecutarAnular()"
+  (cancelar)="mostrarConfirmar = false">
+</app-modal-confirmar>
+
+<app-modal-mensaje></app-modal-mensaje>

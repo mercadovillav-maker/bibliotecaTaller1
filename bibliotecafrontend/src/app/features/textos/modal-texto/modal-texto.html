@@ -1,0 +1,90 @@
+<div class="modal-overlay">
+  <div class="modal-persona-card modal-texto-card">
+
+    <div class="modal-persona-titulo">{{ tituloVentana }}</div>
+
+    <div class="modal-persona-cuerpo">
+      <label>Título</label>
+      <input type="text" [(ngModel)]="titulo" maxlength="150" [disabled]="soloLectura">
+
+      <label>Resumen</label>
+      <textarea [(ngModel)]="resumen" maxlength="1000" rows="3" [disabled]="soloLectura"></textarea>
+
+      <div class="fila-doble">
+        <div>
+          <label>ISBN</label>
+          <input type="text" [(ngModel)]="isbn" maxlength="20" [disabled]="soloLectura">
+        </div>
+        <div>
+          <label>Edición</label>
+          <input type="number" [(ngModel)]="edicion" min="1" [disabled]="soloLectura">
+        </div>
+        <div>
+          <label>Fecha de publicación</label>
+          <input type="date" [(ngModel)]="fechapub" [disabled]="soloLectura">
+        </div>
+      </div>
+
+      <div class="fila-doble">
+        <div>
+          <label>Área</label>
+          <select [(ngModel)]="coda" [disabled]="soloLectura">
+            <option [ngValue]="null">-- Seleccione --</option>
+            <option *ngFor="let a of areas()" [ngValue]="a.coda">{{ a.nombre }}</option>
+          </select>
+        </div>
+        <div>
+          <label>Editorial</label>
+          <select [(ngModel)]="code" [disabled]="soloLectura">
+            <option [ngValue]="null">-- Seleccione --</option>
+            <option *ngFor="let e of editoriales()" [ngValue]="e.code">{{ e.nombre }}</option>
+          </select>
+        </div>
+        <div>
+          <label>Tipo de Texto</label>
+          <select [(ngModel)]="codtipo" [disabled]="soloLectura">
+            <option [ngValue]="null">-- Seleccione --</option>
+            <option *ngFor="let tp of tipos()" [ngValue]="tp.codtipo">{{ tp.nombre }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div *ngIf="requiereDocumentoPdf || nombreDocActual">
+        <label>Documento Digital (PDF)</label>
+        <p class="sin-autores" *ngIf="nombreDocActual">
+          Documento actual registrado: <strong>{{ nombreDocActual }}</strong>
+        </p>
+        <input type="file" accept=".pdf,application/pdf" (change)="onArchivoSeleccionado($event)" *ngIf="!soloLectura">
+      </div>
+
+      <label>Autores ({{ autoresElegidos().size }} seleccionados)</label>
+      <input type="text" [(ngModel)]="filtroAutor" placeholder="Buscar autor..." *ngIf="!soloLectura">
+      <div class="lista-autores">
+        <label class="autor-item" *ngFor="let a of autoresVisibles">
+          <input type="checkbox" [checked]="estaElegido(a.coda)" [disabled]="soloLectura"
+                 (change)="alternarAutor(a.coda)">
+          {{ nombreAutor(a) }}
+        </label>
+        <p class="sin-autores" *ngIf="autoresVisibles.length === 0">No hay autores para mostrar.</p>
+      </div>
+
+      <p class="modal-persona-error" *ngIf="error()">{{ error() }}</p>
+    </div>
+
+    <div class="modal-persona-botones">
+      <button class="btn-guardar-persona" *ngIf="!soloLectura" [disabled]="guardando()" (click)="onGuardarClick()">
+        {{ guardando() ? 'Guardando...' : (esEdicion ? 'Modificar' : 'Guardar') }}
+      </button>
+      <button class="btn-cancelar-persona" (click)="onCancelar()">{{ soloLectura ? 'Cerrar' : 'Cancelar' }}</button>
+    </div>
+
+  </div>
+
+  <app-modal-confirmar
+    *ngIf="mostrarConfirmacion()"
+    [pregunta]="esEdicion ? '¿Seguro de modificar los datos del texto?' : '¿Seguro de guardar los datos del texto?'"
+    (aceptar)="confirmarGuardado()"
+    (cancelar)="cancelarConfirmacion()">
+  </app-modal-confirmar>
+
+</div>

@@ -1,0 +1,79 @@
+<div class="gestion-container">
+
+  <h2 class="gestion-titulo">Gestión Areas</h2>
+
+  <div class="gestion-barra">
+    <div class="gestion-filtro">
+      <label>Filtro:</label>
+      <input type="text" [(ngModel)]="filtro" (keyup.enter)="buscarAlPresionarEnter()" placeholder="Nombre del área...">
+    </div>
+
+    <div class="gestion-radios">
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === 1" (change)="cambiarEstado(1)">
+        Activos
+      </label>
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === 0" (change)="cambiarEstado(0)">
+        Bajas
+      </label>
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === null" (change)="cambiarEstado(null)">
+        Todos
+      </label>
+    </div>
+
+    <button class="btn-nuevo-personal" (click)="abrirNueva()">+ Nueva Area</button>
+  </div>
+
+  <table class="gestion-tabla">
+    <thead>
+      <tr>
+        <th>Nombre del Area</th>
+        <th>Observación</th>
+        <th>Estado</th>
+        <th>M</th>
+        <th>B</th>
+        <th>H</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let area of pagina()?.contenido ?? []">
+        <td>{{ area.nombre }}</td>
+        <td>{{ area.observacion }}</td>
+        <td>{{ area.estado === 1 ? '🟢 Activo' : '🔴 Baja' }}</td>
+        <td>
+          <button class="icono-accion" title="Modificar" (click)="abrirEditar(area)">✏️</button>
+        </td>
+        <td>
+          <button class="icono-accion" title="Dar de baja" *ngIf="area.estado === 1" (click)="pedirBaja(area)">🚫</button>
+        </td>
+        <td>
+          <button class="icono-accion" title="Habilitar" *ngIf="area.estado === 0" (click)="pedirHabilitar(area)">🔄</button>
+        </td>
+      </tr>
+      <tr *ngIf="(pagina()?.contenido ?? []).length === 0">
+        <td colspan="6" class="sin-datos">No hay áreas registradas.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gestion-paginador" *ngIf="(pagina()?.totalPaginas ?? 0) > 1">
+    <button (click)="irAPagina(paginaActual - 1)" [disabled]="paginaActual === 0">&lt;&lt;</button>
+    <button *ngFor="let numero of numerosDePagina" [class.pagina-activa]="numero === paginaActual"
+      (click)="irAPagina(numero)">
+      {{ numero + 1 }}
+    </button>
+    <button (click)="irAPagina(paginaActual + 1)"
+      [disabled]="paginaActual >= (pagina()?.totalPaginas ?? 1) - 1">&gt;&gt;</button>
+  </div>
+
+</div>
+
+<app-modal-area *ngIf="mostrarModalArea()" [area]="areaSeleccionada"
+  (guardado)="onAreaGuardada()" (cancelar)="cerrarModalArea()">
+</app-modal-area>
+
+<app-modal-confirmar *ngIf="accionPendiente()" [pregunta]="textoConfirmacionPendiente"
+  (aceptar)="confirmarAccionPendiente()" (cancelar)="cancelarAccionPendiente()">
+</app-modal-confirmar>

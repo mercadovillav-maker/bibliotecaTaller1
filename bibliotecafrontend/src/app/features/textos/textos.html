@@ -1,0 +1,85 @@
+<div class="gestion-container">
+
+  <h2 class="gestion-titulo">Gestión Textos</h2>
+
+  <div class="gestion-barra">
+    <div class="gestion-filtro">
+      <label>Filtro:</label>
+      <input type="text" [(ngModel)]="filtro" (keyup.enter)="buscarAlPresionarEnter()" placeholder="Título del texto...">
+    </div>
+
+    <div class="gestion-radios">
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === 1" (change)="cambiarEstado(1)">
+        Activos
+      </label>
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === 0" (change)="cambiarEstado(0)">
+        Bajas
+      </label>
+      <label>
+        <input type="radio" name="estado" [checked]="estadoSeleccionado === null" (change)="cambiarEstado(null)">
+        Todos
+      </label>
+    </div>
+
+    <button class="btn-nuevo-personal" (click)="abrirNuevo()">+ Nuevo Texto</button>
+  </div>
+
+  <table class="gestion-tabla">
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Área</th>
+        <th>Editorial</th>
+        <th>Estado</th>
+        <th>M</th>
+        <th>B</th>
+        <th>H</th>
+        <th>V</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let texto of pagina()?.contenido ?? []">
+        <td>{{ texto.titulo }}</td>
+        <td>{{ nombreArea(texto.coda) }}</td>
+        <td>{{ nombreEditorial(texto.code) }}</td>
+        <td>{{ texto.estado === 1 ? '🟢 Activo' : '🔴 Baja' }}</td>
+        <td>
+          <button class="icono-accion" title="Modificar" (click)="abrirEditar(texto)">✏️</button>
+        </td>
+        <td>
+          <button class="icono-accion" title="Dar de baja" *ngIf="texto.estado === 1" (click)="pedirBaja(texto)">🚫</button>
+        </td>
+        <td>
+          <button class="icono-accion" title="Habilitar" *ngIf="texto.estado === 0" (click)="pedirHabilitar(texto)">🔄</button>
+        </td>
+        <td>
+          <button class="icono-accion" title="Ver datos" (click)="abrirVer(texto)">🖨️</button>
+        </td>
+      </tr>
+      <tr *ngIf="(pagina()?.contenido ?? []).length === 0">
+        <td colspan="8" class="sin-datos">No hay textos registrados.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="gestion-paginador" *ngIf="(pagina()?.totalPaginas ?? 0) > 1">
+    <button (click)="irAPagina(paginaActual - 1)" [disabled]="paginaActual === 0">&lt;&lt;</button>
+    <button *ngFor="let numero of numerosDePagina" [class.pagina-activa]="numero === paginaActual"
+      (click)="irAPagina(numero)">
+      {{ numero + 1 }}
+    </button>
+    <button (click)="irAPagina(paginaActual + 1)"
+      [disabled]="paginaActual >= (pagina()?.totalPaginas ?? 1) - 1">&gt;&gt;</button>
+  </div>
+
+</div>
+
+<app-modal-texto *ngIf="mostrarModal()" [texto]="textoSeleccionado" [soloLectura]="soloLectura"
+  (guardado)="onGuardado()" (cancelar)="cerrarModal()">
+</app-modal-texto>
+
+<app-modal-confirmar *ngIf="accionPendiente()" [pregunta]="textoConfirmacionPendiente"
+  (aceptar)="confirmarAccionPendiente()" (cancelar)="cancelarAccionPendiente()">
+</app-modal-confirmar>

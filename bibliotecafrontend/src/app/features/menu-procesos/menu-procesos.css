@@ -1,0 +1,140 @@
+.gestion-container {
+  padding: 4px;
+}
+
+.gestion-titulo {
+  font-size: 16px;
+  color: #4c1d95;
+  margin: 0 0 16px;
+}
+
+.asig-seleccion label {
+  display: block;
+  font-size: 12px;
+  color: #5b21b6;
+  margin-bottom: 4px;
+}
+
+.asig-seleccion select {
+  min-width: 280px;
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d8c6f2;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #2b1e42;
+  background: white;
+}
+
+.asig-seleccion select:focus {
+  outline: none;
+  border-color: #9b6bff;
+  box-shadow: 0 0 0 3px rgba(155, 107, 255, 0.16);
+}
+
+.asig-panel {
+  margin-top: 20px;
+  background: #faf7fe;
+  border: 1px solid #e4d7f7;
+  border-radius: 8px;
+  padding: 16px;
+  max-width: 640px;
+  box-shadow: 0 4px 14px rgba(139, 92, 246, 0.08);
+}
+
+.asig-ayuda {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #67548a;
+}
+
+.asig-lista {
+  max-height: 340px;
+  overflow-y: auto;
+  background: white;
+  border: 1px solid #e4d7f7;
+  border-radius: 6px;
+}
+
+.asig-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #f3ecfc;
+  font-size: 13px;
+  color: #2b1e42;
+  cursor: pointer;
+}
+
+.asig-item:last-child {
+  border-bottom: none;
+}
+
+.asig-item:hover {
+  background: #f7f2fc;
+}
+
+.asig-item input[type="checkbox"] {
+  accent-color: #8b5cf6;
+}
+
+.asig-nombre {
+  flex: 1;
+}
+
+.asig-detalle {
+  color: #8b7aa8;
+  font-size: 12px;
+}
+
+.sin-datos {
+  text-align: center;
+  color: #8b7aa8;
+  padding: 24px;
+  margin: 0;
+}
+
+.asig-botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn-guardar-persona {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  background: #8b5cf6;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-guardar-persona:hover:not(:disabled) {
+  background: #7c3aed;
+}
+
+.btn-guardar-persona:disabled {
+  background: #cbb8f0;
+  cursor: not-allowed;
+}
+
+.btn-cancelar-persona {
+  padding: 8px 18px;
+  border: 1px solid #d8c6f2;
+  border-radius: 6px;
+  background: #f3ecfc;
+  color: #4c1d95;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-cancelar-persona:hover:not(:disabled) {
+  background: #e6d8fa;
+}
+
+.btn-cancelar-persona:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

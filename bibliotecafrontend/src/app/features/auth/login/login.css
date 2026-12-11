@@ -1,0 +1,94 @@
+.login-card {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid #e4d7f7;
+  box-shadow: 0 16px 40px rgba(91, 33, 182, 0.22);
+  padding: 24px;
+  width: 100%;
+  max-width: 340px;
+  box-sizing: border-box;
+}
+
+.login-card h2 {
+  margin: 0 0 20px;
+  font-size: 16px;
+  color: #4c1d95;
+  text-align: center;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.login-card label {
+  font-size: 13px;
+  color: #5b21b6;
+  margin-top: 10px;
+}
+
+.login-card input {
+  padding: 10px;
+  border: 1px solid #d8c6f2;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #2b1e42;
+  background: #fdfaff;
+  box-sizing: border-box;
+}
+
+.login-card input:focus {
+  outline: none;
+  border-color: #9b6bff;
+  box-shadow: 0 0 0 3px rgba(155, 107, 255, 0.16);
+}
+
+.login-card .error {
+  color: #dc2626;
+  font-size: 13px;
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+.botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.botones button {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.botones button[type="submit"] {
+  background: #8b5cf6;
+  color: white;
+}
+
+.botones button[type="submit"]:hover {
+  background: #7c3aed;
+}
+
+.botones button[type="button"] {
+  background: #f3ecfc;
+  border: 1px solid #d8c6f2;
+  color: #4c1d95;
+}
+
+.botones button[type="button"]:hover {
+  background: #e6d8fa;
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    max-width: 90vw;
+    padding: 20px;
+  }
+}

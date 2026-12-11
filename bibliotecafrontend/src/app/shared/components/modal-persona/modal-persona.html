@@ -1,0 +1,68 @@
+<div class="modal-overlay">
+  <div class="modal-persona-card">
+
+    <div class="modal-persona-titulo">{{ titulo }}</div>
+
+    <div class="modal-persona-cuerpo">
+
+      <label>Cédula</label>
+      <input type="number" [(ngModel)]="cedula" [disabled]="soloLectura" placeholder="Ej: 12345678">
+
+      <label>Nombre</label>
+      <input type="text" [(ngModel)]="nombre" [disabled]="soloLectura">
+
+      <label>Ap. Paterno</label>
+      <input type="text" [(ngModel)]="apPaterno" [disabled]="soloLectura">
+
+      <label>Ap. Materno</label>
+      <input type="text" [(ngModel)]="apMaterno" [disabled]="soloLectura">
+
+      <label>Género</label>
+      <div class="modal-persona-radios">
+        <label><input type="radio" name="genero" value="M" [(ngModel)]="genero" [disabled]="soloLectura"> Masculino</label>
+        <label><input type="radio" name="genero" value="F" [(ngModel)]="genero" [disabled]="soloLectura"> Femenino</label>
+      </div>
+
+      <label>Tipo Personal</label>
+      <select [(ngModel)]="tipoPersonal" [disabled]="soloLectura">
+        <option value="A">Administrativo</option>
+        <option value="P">Público</option>
+      </select>
+
+      <label>Número Telefónico</label>
+      <div class="modal-persona-telefonos">
+        <div class="telefono-chip" *ngFor="let numero of telefonos; let i = index">
+          <span>{{ numero }}</span>
+          <button *ngIf="!soloLectura" type="button" (click)="quitarTelefono(i)">×</button>
+        </div>
+      </div>
+      <div class="modal-persona-nuevo-telefono" *ngIf="!soloLectura">
+        <input type="text" [(ngModel)]="nuevoTelefono" placeholder="Nuevo número" (keyup.enter)="agregarTelefono()">
+        <button type="button" class="btn-agregar-telefono" (click)="agregarTelefono()">+</button>
+      </div>
+
+      <p class="modal-persona-error" *ngIf="error()">{{ error() }}</p>
+
+    </div>
+
+    <div class="modal-persona-botones" *ngIf="!soloLectura">
+      <button class="btn-guardar-persona" [disabled]="guardando()" (click)="onGuardarClick()">
+        {{ guardando() ? 'Guardando...' : (esEdicion ? 'Modificar' : 'Guardar') }}
+      </button>
+      <button class="btn-cancelar-persona" (click)="onCancelar()">Cancelar</button>
+    </div>
+
+    <div class="modal-persona-botones" *ngIf="soloLectura">
+      <button class="btn-cancelar-persona" (click)="onCancelar()">Cerrar</button>
+    </div>
+
+  </div>
+
+  <app-modal-confirmar
+    *ngIf="mostrarConfirmacion()"
+    [pregunta]="esEdicion ? '¿Seguro de modificar los datos de la persona?' : '¿Seguro de guardar los datos de la nueva persona?'"
+    (aceptar)="confirmarGuardado()"
+    (cancelar)="cancelarConfirmacion()">
+  </app-modal-confirmar>
+
+</div>

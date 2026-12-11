@@ -1,0 +1,52 @@
+<div class="modal-overlay">
+  <div class="modal-acceso-card">
+
+    <div class="modal-acceso-titulo">{{ titulo }}</div>
+
+    <p class="modal-acceso-persona">{{ nombrePersona }}</p>
+
+    <div class="modal-acceso-cuerpo">
+
+      <label>Nombre del Usuario</label>
+      <input type="text" [(ngModel)]="login" [disabled]="esModificar" placeholder="Ej: jperez">
+
+      <label>Password</label>
+      <input type="password" [(ngModel)]="password">
+
+      <label>Repetir Password</label>
+      <input type="password" [(ngModel)]="repetirPassword">
+
+      <p class="modal-acceso-ayuda" *ngIf="esModificar">
+        Deja la contraseña vacía si solo quieres cambiar los roles.
+      </p>
+
+      <label>Roles (definen los menús)</label>
+      <div class="modal-acceso-roles">
+        <label class="rol-opcion" *ngFor="let rol of roles()">
+          <input type="checkbox" [checked]="rolMarcado(rol.codr)" (change)="toggleRol(rol.codr)">
+          {{ rol.nombre }}
+        </label>
+        <p class="modal-acceso-sin-roles" *ngIf="roles().length === 0">No hay roles creados todavía.</p>
+      </div>
+
+      <p class="modal-acceso-error" *ngIf="error()">{{ error() }}</p>
+
+    </div>
+
+    <div class="modal-acceso-botones">
+      <button class="btn-guardar-acceso" [disabled]="guardando()" (click)="onGuardarClick()">
+        {{ guardando() ? 'Guardando...' : 'Guardar' }}
+      </button>
+      <button class="btn-cancelar-acceso" (click)="onCancelar()">Cancelar</button>
+    </div>
+
+  </div>
+
+  <app-modal-confirmar
+    *ngIf="mostrarConfirmacion()"
+    [pregunta]="esModificar ? '¿Seguro de modificar los datos de acceso?' : '¿Seguro de asignar este acceso?'"
+    (aceptar)="confirmarGuardado()"
+    (cancelar)="cancelarConfirmacion()">
+  </app-modal-confirmar>
+
+</div>

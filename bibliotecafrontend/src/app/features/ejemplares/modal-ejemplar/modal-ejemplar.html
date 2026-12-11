@@ -1,0 +1,30 @@
+<div class="modal-overlay" (click)="cerrar()">
+  <div class="modal-persona-card" (click)="$event.stopPropagation()">
+    <div class="modal-persona-titulo">
+      <h3>Nuevo Ejemplar</h3>
+      <button class="btn-cerrar" (click)="cerrar()">✕</button>
+    </div>
+    <div class="modal-persona-cuerpo">
+      <div class="campo">
+        <label>Código de Texto *</label>
+        <input
+          type="number"
+          [(ngModel)]="datos.codt"
+          placeholder="Ingrese el código del texto"
+        />
+      </div>
+      <div class="campo">
+        <label>Responsable</label>
+        <input
+          type="text"
+          [(ngModel)]="datos.perResp"
+          placeholder="Nombre del responsable"
+        />
+      </div>
+    </div>
+    <div class="modal-persona-botones">
+      <button class="btn-cancelar" (click)="cerrar()">Cancelar</button>
+      <button class="btn-guardar" (click)="guardar()">Guardar</button>
+    </div>
+  </div>
+</div>
