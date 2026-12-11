@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Biblioteca</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ===== LOGIN (8.1) ===== -->
+  <section id="vista-login" class="vista">
+    <div class="login-card">
+      <h1>📚 Biblioteca</h1>
+      <h2>INICIAR SESIÓN CON:</h2>
+
+      <label for="login">Login:</label>
+      <input id="login" type="text" placeholder="Ingrese login." autocapitalize="none" autocomplete="username">
+
+      <label for="password">Password:</label>
+      <input id="password" type="password" placeholder="Ingrese su password." autocomplete="current-password">
+
+      <button id="btn-entrar" class="btn">Ingresar</button>
+      <p id="error-login" class="error" hidden></p>
+
+      <details class="servidor">
+        <summary>⚙ Servidor</summary>
+        <label for="servidor">URL del backend:</label>
+        <input id="servidor" type="url" placeholder="http://192.168.1.10:8081" autocapitalize="none">
+        <small>Usa la IP de tu laptop en la red Wi-Fi (no "localhost").</small>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== LISTA DE PRESTAMOS (8.2) ===== -->
+  <section id="vista-prestamos" class="vista" hidden>
+    <header class="barra">
+      <div>
+        <strong id="nombre-usuario">Usuario</strong>
+        <small id="ci-usuario"></small>
+      </div>
+      <div class="acciones">
+        <button id="btn-refrescar" class="icono" title="Actualizar">⟳</button>
+        <button id="btn-salir" class="icono" title="Salir">⏻</button>
+      </div>
+    </header>
+
+    <h2 class="titulo">Lista Préstamos</h2>
+    <p id="estado-lista" class="info"></p>
+    <ul id="lista" class="lista"></ul>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

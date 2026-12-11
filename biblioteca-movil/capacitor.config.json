@@ -1,0 +1,9 @@
+{
+  "appId": "bo.uajms.biblioteca",
+  "appName": "Biblioteca",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  }
+}

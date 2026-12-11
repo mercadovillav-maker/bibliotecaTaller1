@@ -1,0 +1,27 @@
+# Dependencias y compilados (se regeneran, pesan mucho)
+node_modules/
+target/
+dist/
+.angular/
+*.class
+
+# Android (movil)
+biblioteca-movil/android/build/
+biblioteca-movil/android/app/build/
+biblioteca-movil/android/.gradle/
+biblioteca-movil/android/local.properties
+biblioteca-movil/android/.idea/
+
+# Editor / sistema
+.idea/
+.vscode/
+.classpath
+.project
+.settings/
+*.log
+Thumbs.db
+tempCodeRunnerFile.java
+
+# Configuracion local con claves (no subir)
+application-local.properties
+.env
